@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f8f6">
+<title>Photo tutor · Osmosis · GlowSec</title>
+<link rel="stylesheet" href="./assets/photo.css">
+<link rel="stylesheet" href="./assets/capture.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="./#map" class="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path fill="#007e69" d="M34 8C25-1 9 1 4 13-1 25 5 38 19 38c13 0 18-9 18-18H20v6h9c-3 6-13 7-18 0C4 16 15 5 25 11l4 3Z"/><path fill="#67c199" d="M33 0q0 8-8 9 8 1 8 9 1-8 8-9-7-1-8-9"/></svg><span>Glow<b>Sec</b></span></a>
+<div class="tools"><a href="./#learn/2b" data-tr="← 2b 讲解|← Lesson 2b"></a><button id="language" class="light"></button></div>
+</div></header>
+<main class="wrap">
+ <div id="notice" hidden role="alert"></div>
+ <div class="heading"><div><div class="eyebrow">G3 BIOLOGY　/　2b　·　OSMOSIS</div>
+ <h1 data-tr="拍题讲解|Photo tutor"></h1></div><button id="photoReset" class="light" hidden data-tr="换一道题|New question"></button></div>
+ <ol class="steps" aria-label="Progress">
+   <li data-tr="拍题|Capture"></li>
+   <li data-tr="模型与讲解|Explore"></li><li data-tr="自测|Practise"></li>
+ </ol>
+ <div id="start" class="columns" hidden>
+   <section class="card" id="source"><h2 data-tr="拍一道渗透作用题|Start with an osmosis question"></h2>
+    <p class="muted" data-tr="把同一道题的文字、图和数值放在选区内。|Include the wording, diagram and values in one crop."></p>
+    <div id="capture"></div>
+    <button id="manualEntry" class="link" data-tr="也可以直接输入题目 →|Type a question instead →"></button>
+   </section>
+   <section id="intro" class="card guide">
+    <div class="eyebrow" data-tr="从原题生成实验|From question to experiment"></div>
+    <h2 data-tr="同一个实验，多组并排看|One experiment, side by side"></h2>
+    <p data-tr="拍下题干、图和数据。程序会读取各组标签、外液浓度和前后测量值，直接生成同一时间轴上的实验。|Include the question and data. Each solution, its concentration and its readings become part of one shared experiment."></p>
+    <svg class="guideImage" viewBox="0 0 400 170" aria-hidden="true">
+      <defs><linearGradient id="glass" x2="0%" y2="100%"><stop stop-color="#45aaa8"/><stop offset="1" stop-color="#126370"/></linearGradient></defs>
+      <g transform="translate(10,0)">
+      <rect x="1" y="38" width="110" height="86" rx="14" fill="url(#glass)" opacity=".7"/>
+      <path fill="none" stroke="#99e2d7" stroke-width="2" d="M6 14v91q0 19 50 19t50-19V14 M1 14a55 10 0 1 0 110 0a55 10 0 1 0 -110 0"/>
+      <ellipse cx="56" cy="43" rx="48" ry="9" fill="#5adbc3" opacity=".58"/>
+      <path stroke="#d0f9ea" stroke-width="2" stroke-dasharray="2,8" d="M18 46v60"/>
+      <rect x="42" y="53" width="27" height="60" fill="#edb968" stroke="#ffe3a5" stroke-width="1.6" rx="5"/>
+      <path d="M46 57v48" stroke="#ffe6a4" stroke-width="4" stroke-linecap="round"/>
+      <text x="56" y="153" font-size="15" font-weight="600" text-anchor="middle" fill="#dcfff3">P　0%</text></g>
+      <g transform="translate(144,0)">
+      <rect x="1" y="38" width="110" height="86" rx="14" fill="url(#glass)" opacity=".7"/>
+      <path fill="none" stroke="#99e2d7" stroke-width="2" d="M6 14v91q0 19 50 19t50-19V14 M1 14a55 10 0 1 0 110 0a55 10 0 1 0 -110 0"/>
+      <ellipse cx="56" cy="43" rx="48" ry="9" fill="#5adbc3" opacity=".58"/>
+      <path stroke="#d0f9ea" stroke-width="2" stroke-dasharray="2,8" d="M18 46v60"/>
+      <rect x="44" y="59" width="23" height="54" fill="#edb968" stroke="#ffe3a5" stroke-width="1.6" rx="5"/>
+      <path d="M48 63v42" stroke="#ffe6a4" stroke-width="4" stroke-linecap="round"/>
+      <text x="56" y="153" font-size="15" font-weight="600" text-anchor="middle" fill="#dcfff3">Q　5%</text></g>
+      <g transform="translate(278,0)">
+      <rect x="1" y="38" width="110" height="86" rx="14" fill="url(#glass)" opacity=".7"/>
+      <path fill="none" stroke="#99e2d7" stroke-width="2" d="M6 14v91q0 19 50 19t50-19V14 M1 14a55 10 0 1 0 110 0a55 10 0 1 0 -110 0"/>
+      <ellipse cx="56" cy="43" rx="48" ry="9" fill="#5adbc3" opacity=".58"/>
+      <path stroke="#d0f9ea" stroke-width="2" stroke-dasharray="2,8" d="M18 46v60"/>
+      <rect x="46" y="65" width="19" height="48" fill="#edb968" stroke="#ffe3a5" stroke-width="1.6" rx="5"/>
+      <path d="M50 69v36" stroke="#ffe6a4" stroke-width="4" stroke-linecap="round"/>
+      <text x="56" y="153" font-size="15" font-weight="600" text-anchor="middle" fill="#dcfff3">R　10%</text></g>
+    </svg>
+    <div class="guideFoot" data-tr="本地读题 · 可调实验 · 3 道自测|Local reading · Interactive model · 3 checks"></div>
+   </section>
+   <section id="check" class="card" hidden>
+    <h2 tabindex="-1" id="checkHeading" data-tr="原题文字|Question text"></h2>
+    <p id="match" role="status"></p>
+    <label for="stem" data-tr="输入或更正原题，保留每组的数字和单位。|Type or correct the wording, including units and values."></label>
+    <textarea id="stem" maxlength="5000" rows="8" autocomplete="off" spellcheck="false"></textarea>
+    <button class="primary" id="confirmScene" disabled data-tr="按题生成模型 →|Build from question →"></button>
+   </section>
+ </div>
+ <section id="lesson" hidden>
+   <div class="context"><div><span id="contextText"></span><button class="link" id="edit" data-tr="读错了？|Correct text"></button></div>
+    <details><summary data-tr="查看识别文字|View transcript"></summary><p id="quote"></p></details>
+   </div>
+   <div class="columns lessonGrid">
+    <div class="card visual">
+     <div class="between"><h2 id="modelHeading" data-tr="动手验证|Test the model"></h2><button id="restore" class="link" data-tr="恢复题设 ↺|Restore setup ↺"></button></div>
+     <p class="small" id="modelNote"></p>
+     <div id="walkthrough" tabindex="-1" hidden></div>
+     <div id="modelBox"></div>
+    </div>
+    <div id="explanation" class="card"></div>
+   </div>
+   <div class="continue"><button class="link" id="repeat" data-tr="再讲一次|Explain again"></button>
+   <button class="primary" id="understood" data-tr="我理解了，做 3 道题 →|I understand · Try 3 questions →"></button></div>
+ </section>
+ <section class="card quiz" id="photoQuiz" hidden></section>
+ <section class="card quiz" id="photoSummary" hidden></section>
+ <div class="bottom"><span data-tr="网站不保存题图和题干。|The site does not save question images or text."></span>
+ <a href="./#plan" data-tr="我的进度 ↗|My progress ↗"></a></div>
+</main>
+<script src="./assets/photo-tutor.js"></script><script src="./assets/capture.js"></script><script src="./assets/read-groups.js"></script><script src="./assets/vessels.js"></script><script src="./assets/experiment.js"></script><script src="./assets/photo.js"></script>
+</body>
+</html>

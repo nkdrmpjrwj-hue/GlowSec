@@ -1,0 +1,15 @@
+example.com {
+	redir https://www.example.com{uri} 308
+}
+
+www.example.com {
+	# Image recognition is only for local macOS development.
+	respond /api/recognize 403
+
+	reverse_proxy 127.0.0.1:8765 {
+		# Direct Internet-facing Caddy. Always replace client-supplied headers.
+		header_up Host www.example.com
+		header_up X-Forwarded-Proto https
+		header_up X-Real-IP {remote_host}
+	}
+}

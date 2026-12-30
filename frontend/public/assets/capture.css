@@ -1,0 +1,51 @@
+.capture-widget{display:grid;gap:14px;container-type:inline-size;font-family:inherit;color:#123a39;min-width:0;overflow-wrap:anywhere}
+.capture-widget *{box-sizing:border-box}
+.capture-widget [hidden]{display:none!important}
+.capture-widget button{appearance:none;border:0;font:inherit;background:none;cursor:pointer;padding:0;color:inherit}
+.capture-widget button:focus-visible{outline:3px solid #377dd8;outline-offset:2px}
+.capture-widget svg{flex-shrink:0;display:block}
+.capture-sources{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.capture-widget .capture-btn{display:inline-flex;gap:7px;align-items:center;justify-content:center;min-height:44px;padding:7px 9px;line-height:1.3;font-size:14px;font-weight:650;border-radius:13px;border:1px solid #c9ded9;background:white;color:#145249}
+.capture-widget .capture-btn:hover,.capture-widget .capture-sample:hover{border-color:#56a495;background:#e9f8f2}
+.capture-widget #capture-take,.capture-widget #capture-read{background:#007762;color:#fff;border:1px solid #007762}
+.capture-widget #capture-take:hover,.capture-widget #capture-read:hover{background:#005e50}
+.capture-widget .capture-btn:disabled{opacity:.6;cursor:wait}
+.capture-widget .capture-sample{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;text-align:left;border-radius:16px;background:linear-gradient(125deg,#e5f5ef,#f5faf7);border:1px solid #d5e9df;color:#006859}
+.capture-sample>svg:first-child{width:31%;max-width:122px}
+.capture-sample span{flex:1;display:grid;gap:5px;color:#123a39;font-size:15px;line-height:1.4}
+.capture-sample small{color:#496967;font-size:13px}
+.capture-widget .capture-tools{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:-5px 0 4px}
+.capture-tools .capture-btn{min-height:40px;border:0;background:none;padding:3px 7px;font-size:13px;gap:5px}
+.capture-tools .capture-btn svg{width:16px}
+.capture-widget #capture-clear{color:#8c3c27}
+.capture-bed{padding:21px;background:#e7efed;border-radius:15px}
+.capture-board{margin:auto;position:relative;user-select:none;touch-action:none;-webkit-touch-callout:none}
+.capture-widget #capture-canvas{display:block;width:100%;height:auto;background:#fff;box-shadow:0 0 0 1px #c4d9d3}
+.capture-widget #capture-crop{position:absolute;touch-action:none;box-shadow:inset 0 0 0 2px #00866d;outline:1px solid white;z-index:1}
+.capture-widget .capture-pan{position:absolute;inset:0;width:100%;height:100%;cursor:move;touch-action:none}
+.capture-widget .capture-handle{position:absolute;width:40px;height:40px;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;touch-action:none}
+.capture-handle::before{content:'';display:block;border-radius:50%;background:#00725c;width:13px;height:13px;border:2px solid white;box-shadow:0 1px 5px #082d3266}
+.capture-widget [data-corner=nw]{left:0;top:0;cursor:nwse-resize}
+.capture-widget [data-corner=ne]{left:100%;top:0;cursor:nesw-resize}
+.capture-widget [data-corner=sw]{left:0;top:100%;cursor:nesw-resize}
+.capture-widget [data-corner=se]{left:100%;top:100%;cursor:nwse-resize}
+.capture-widget #capture-guide,.capture-widget .capture-note,.capture-widget #capture-status{font:inherit;font-size:13px;color:#506968;line-height:1.5;margin:0}
+.capture-widget #capture-guide{margin-top:8px}
+.capture-widget .capture-note{display:flex;align-items:flex-start;gap:7px}
+.capture-note svg{color:#007762;margin-top:1px}
+.capture-widget #capture-read{min-height:46px;width:100%;font-size:15px;border-radius:24px}
+.capture-widget #capture-status:empty{display:none}
+.capture-widget #capture-status[data-state=error]{background:#fff2e7;border-radius:10px;color:#873d1c;padding:11px 13px}
+.capture-widget #capture-status[data-state=done]{color:#006859}
+@container (max-width:370px){
+ .capture-widget .capture-btn{font-size:13px;padding:5px;gap:4px}
+ .capture-widget .capture-tools .capture-btn{font-size:12px;padding:4px 2px}
+ .capture-widget .capture-sample{gap:9px;padding:13px 11px}
+ .capture-sample span{font-size:14px}
+ .capture-sample small{font-size:12px}
+}
+@container (max-width:265px){
+ .capture-widget .capture-tools .capture-btn svg,.capture-widget .capture-sample>svg:last-child{display:none}
+ .capture-widget .capture-sources{grid-template-columns:1fr}
+}
+.capture-board::after{content:'';position:absolute;inset:0;pointer-events:none;background:#062f3785;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,var(--left) var(--top),var(--left) var(--bottom),var(--right) var(--bottom),var(--right) var(--top),var(--left) var(--top))}

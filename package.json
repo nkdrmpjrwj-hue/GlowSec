@@ -1,0 +1,19 @@
+{
+  "name": "glowsec",
+  "description": "Interactive biology lessons and 3D osmosis experiments for Singapore SEC students",
+  "version": "0.1.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "node": ">=24.14.0" },
+  "scripts": {
+    "start": "node backend/server.cjs",
+    "test": "node --test backend/server.test.cjs && node tests/run.cjs",
+    "test:browser": "node tests/run.cjs browser",
+    "test:photo": "node tests/run.cjs photo",
+    "test:all": "node --test backend/server.test.cjs && node tests/run.cjs all",
+    "build": "cd frontend/lab && node bundle.cjs && node build-vessels.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

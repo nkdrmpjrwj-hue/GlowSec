@@ -1,0 +1,49 @@
+#diagram{background:#fff;color:#153c38;display:flex;flex-direction:column;flex:1;min-width:0;container-type:inline-size}
+#diagram .dg-tools,#diagram .dg-response{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px}
+#diagram .dg-tools{border-bottom:1px solid #dfebe8;flex-wrap:wrap}
+.dg-caption{font-size:14px;font-weight:685;white-space:nowrap}
+#diagram .dg-group{display:flex;align-items:center;gap:6px}
+#diagram .dg-group button{background:#fff;border:1px solid #c9ded9;color:#184c43;border-radius:9px;font-size:13px;padding:7px 12px;line-height:18px;white-space:nowrap}
+#diagram .dg-group button:hover{background:#edf6f3}
+#diagram #diagramQuiz,#diagram #diagramNext{color:white;background:#006f5e;border-color:#006f5e}
+#diagram #diagramQuiz:hover,#diagram #diagramNext:hover{background:#005245}
+#diagram .dg-board{flex:1;position:relative;display:grid;place-items:center;min-height:179px}
+.dg-draw,.dg-leads,.dg-part{position:absolute}
+.dg-draw{top:50%;left:50%;transform:translate(-50%,-50%)}
+.dg-draw svg,.dg-leads{width:100%;height:100%}
+.dg-leads{inset:0;pointer-events:none;fill:#182526;stroke:#182526;stroke-width:1.2}
+.dg-leads .dg-hit{stroke:#00866b;fill:#00866b;stroke-width:2.5}
+.dg-leads .dg-miss{stroke:#af4023;fill:#af4023;stroke-width:1.8}
+.dg-leads .dg-miss path{stroke-dasharray:5 4}
+.dg-draw [data-structure]{cursor:pointer}
+.dg-draw .dg-answer{stroke:#00866b;stroke-width:3}
+#diagram .dg-part{line-height:1.15;font-weight:570;position:absolute;transform:translateY(-50%);color:#182526;gap:6px;border-radius:8px;background:#fff;padding:0 8px 0 0;min-height:36px;min-width:36px;font-size:12.5px;border:1px solid #cfdcda;white-space:nowrap}
+#diagram .dg-part b{font-size:14px;width:29px;display:grid;place-items:center;align-self:stretch;background:#f2f5f4;border-radius:8px}
+#diagram .dg-part:has(.dg-name[hidden]){padding:0}
+#diagram .dg-part:has(.dg-name[hidden]) b{width:100%}
+#diagram .dg-part:hover{color:#006958;border-color:#007963}
+#diagram .dg-part.dg-hit,#diagram .dg-part.dg-hit b{background:#006f5e;color:white;border-color:#006f5e}
+#diagram .dg-part.dg-miss,#diagram .dg-part.dg-miss b{color:#95341b;background:#fff1e9;border-color:#bc573b}
+#diagram .dg-part[aria-disabled=true]{cursor:default}
+#diagram .dg-response{background:#eff7f4;min-height:60px;border-top:1px solid #dfeae7}
+#diagramFeedback{color:#395e57;font-size:13px;line-height:1.45}
+#diagramFeedback strong{color:#006553;display:block;font-size:14px}
+#diagramFeedback span{display:block;margin-top:2px}
+#diagram .dg-group:has(#diagramNext[hidden]){display:none}
+@container (max-width:530px){
+ #diagram .dg-tools,#diagram .dg-response{padding:9px 11px;gap:6px}
+ #diagram .dg-response{flex-wrap:wrap;min-height:47px}
+ #diagram .dg-group button{padding:6px 9px;font-size:12px}
+ .dg-caption,#diagramFeedback strong{font-size:13px}
+ #diagramFeedback{font-size:12px}
+ #diagram .dg-part{font-size:12px}
+ #diagram .dg-part b{width:24px}
+}
+@container (max-width:370px){
+ #diagram .dg-tools,#diagram .dg-response{padding:7px 8px;gap:4px}
+ #diagram .dg-group button{padding:5px 7px;font-size:11.5px}
+ #diagram .dg-part{font-size:11px;padding-right:5px;gap:3px}
+ #diagram .dg-part b,.dg-caption{font-size:12px}
+}
+#diagram[data-target]:not([data-target=""]) .dg-draw [data-structure]{cursor:default}
+.dg-draw [data-structure="cyto"].dg-answer{fill:#ebf9f1;stroke:none}

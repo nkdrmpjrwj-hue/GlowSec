@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GlowSec · Osmosis in 3D</title><style>
+/*STYLE*/</style></head>
+<body><header><div class="wrap row"><div class="group"><a href="./index.html" class="brand"><svg width="34" height="34" viewBox="0 0 40 40"><path fill="#007e69" d="M34 8C25-1 9 1 4 13-1 25 5 38 19 38c13 0 18-9 18-18H20v6h9c-3 6-13 7-18 0C4 16 15 5 25 11l4 3Z"/><path fill="#67c199" d="M33 0q0 8-8 9 8 1 8 9 1-8 8-9-7-1-8-9"/></svg><span>Glow<span>Sec</span></span></a><div class="sep"></div><a href="./index.html#lab" class="muted">Visual lab</a></div>
+<div class="group"><a id="back" data-tt="返回 2b 讲解|Back to 2b" href="./index.html#learn/2b" class="muted">ICON(arrow-left,16)<span data-t="返回 2b 讲解|Back to 2b"></span></a><div class="sep"></div><button class="chip" id="lang">ICON(languages,16)<span id="other">English</span></button></div></div></header>
+<div class="wrap"><div role="status" id="fallback" hidden data-t="当前设备无法显示 3D。考试线图和对比实验仍可使用。|3D is unavailable on this device. Use the exam diagram or compare the two cells in outline."></div><div class="hero row"><div><div class="kicker">SEC G3 BIOLOGY &nbsp; / &nbsp; K325 &nbsp; · &nbsp; 2b</div>
+<h1 id="heading"></h1></div><button class="cta" id="check"><span data-t="挑战一道题|Quick check"></span>ICON(arrow-up-right,17)</button></div>
+<main><div class="stage" id="stage"><nav class="switcher" id="views">
+<button data-view="model">ICON(box,17)<span data-t="3D 模型|3D model"></span></button>
+<button data-view="diagram">ICON(scan-line,17)<span data-t="考试线图|Exam diagram"></span></button>
+<button data-view="compare">ICON(columns-2,17)<span data-t="对比实验|Compare"></span></button>
+</nav>
+<div id="diagram" hidden></div>
+<div id="viewport">
+<div id="pair" hidden>
+<div class="pane"><span data-t="植物原生质体|Plant protoplast"></span><b id="plantRead"></b><div class="paperCell"></div></div>
+<div class="pane"><span data-t="动物细胞|Animal cell"></span><b id="animalRead"></b><div class="paperCell"></div></div>
+</div>
+<canvas id="view" tabindex="0"></canvas><svg id="overlay"></svg><div id="tags"></div><div id="error" hidden></div>
+<div class="badge"><i class="dot"></i><span id="phase"></span></div>
+<div class="rail"><button class="tool active" id="label" data-tt="结构标注|Labels">ICON(tags,19)</button><button class="tool" id="spin" data-tt="自动旋转|Auto-rotate">ICON(rotate-3d,20)</button><button class="tool" id="homeview" data-tt="恢复视角|Reset view">ICON(scan,18)</button><button class="tool" id="max" data-tt="放大或还原|Expand or restore">ICON(expand,17)</button></div>
+<button id="focusNote" hidden></button>
+<div class="hint">ICON(hand,15)<span data-t="拖动旋转 · 滚轮缩放 · 双击复位|Drag to rotate · Scroll to zoom · Double-click to reset"></span></div>
+</div>
+<div class="player"><div class="row legend"><div class="group" id="particles"><span><b></b><span data-t="水|Water"></span></span><span><b class="sol"></b><span data-t="外液溶质|External solute"></span></span></div><div id="lineLegend" hidden data-t="示意剖面 · 非按比例绘制|Schematic · Not to scale"></div><div id="clock"></div></div>
+<div class="group"><button id="play"><span id="start">ICON(play,19)</span><span id="pause">ICON(pause,19)</span></button>
+<button id="rewind" data-tt="重播|Replay">ICON(rotate-ccw,18)</button>
+<div class="time"><input type="range" min="0" max="18" value="0" step="0.01" id="timeline" data-tt="演示进度|Timeline"><span id="pivot"></span></div>
+<button class="speed" id="rate" data-tt="切换速度|Playback speed">1×</button></div></div></div>
+<aside class="side">
+<div id="cellPicker"><h2 data-t="细胞类型|Cell type"></h2><div id="cells" class="picker"><button data-cell="plant">ICON(leaf,17)<span data-t="植物细胞|Plant"></span></button><button data-cell="animal">ICON(circle,17)<span data-t="动物细胞|Animal"></span></button></div></div>
+<div id="prediction" hidden>
+<div class="row"><h2 data-t="同一外液，两种细胞|Two cells, one solution"></h2>
+<button id="predict">ICON(flask-conical,15)<span data-t="先预测|Predict first"></span></button></div>
+<div id="predictionResult" role="status" hidden></div></div>
+<div id="bath"><div class="row"><h2 data-t="外液浓度|External concentration"></h2>
+<button id="resetRun">ICON(rotate-ccw,14)<span data-t="时间归零|Reset time"></span></button></div>
+<div class="adjust"><input type="range" min="0.70" max="2" step="0.01" id="concentration" data-tt="外液浓度相对初始胞内浓度|Outside concentration relative to initial cell contents">
+<output for="concentration" id="ratio"></output></div>
+<div class="scale-note" data-t="1.00× 代表起始胞内浓度，调节后同一时刻重算|1.00× = initial cell concentration. Adjust to rerun at this time."></div><div class="presets" id="presets">
+<button data-mode="strong"><span data-t="浓溶液|Concentrated"></span></button><button data-mode="equal"><span data-t="等浓溶液|Isotonic"></span></button>
+<button data-mode="weak"><span data-t="稀溶液|Dilute"></span></button><button data-mode="rescue">ICON(refresh-ccw,15)<span data-t="浓 → 稀|Strong → dilute"></span></button></div></div>
+<div class="graph"><div id="singleMetric" class="row"><span id="metric"></span><strong id="pct"></strong></div><div id="doubleMetric" hidden><div class="row"><span class="key plant" data-t="原生质体|Protoplast"></span><strong id="plantPct"></strong></div><div class="row"><span class="key animal" data-t="动物细胞|Animal cell"></span><strong id="animalPct"></strong></div></div>
+<div id="chart"></div>
+<div class="row graphTools"><span data-t="模拟时间（相对单位）|Time (model units)"></span>
+<button id="graphExercise">ICON(chart-spline,16)<span data-t="读图训练|Graph practice"></span>ICON(arrow-up-right,14)</button></div></div>
+<div id="explain"><h3 id="state"></h3><p id="reason"></p></div>
+</aside></main>
+<div class="foot row"><span data-t="本站教学模拟数据 · 初始体积 100% · 时间、粒子与尺寸为示意。|GlowSec simulation · Initial volume = 100%. Time, particles and scale are illustrative."></span>
+<div class="group"><button id="about">ICON(info,15)<span data-t="模型说明|Model notes"></span></button><span class="sep"></span><a href="./index.html#skills"><span data-t="试试实验读数|Practise data skills"></span>ICON(arrow-right,15)</a></div></div></div>
+<dialog id="dialog"><div class="row"><div class="kicker" id="kind">K325</div><button class="round" id="close" data-tt="关闭|Close">ICON(x,17)</button></div><div id="body"></div></dialog>
+<script>/*SCRIPT*/</script></body></html>

@@ -1,0 +1,183 @@
+/* The knowledge map, personal activity and exam exercise share the same course IDs. */
+.personal{display:grid;grid-template-columns:1.8fr 1fr;gap:14px;margin-top:23px}
+.upNext,.summaryLink{padding:20px 24px;border-radius:19px}
+.upNext{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(106deg,#def4e9,#eaf7ee);border:1px solid #cbe9d9}
+.upNext h3{margin:8px 0 4px;line-height:1.25;font-size:22px}
+.upNext .label{font-size:11px}
+.upNext p,.summaryLink{font-size:14px}
+.upNext p{line-height:1.45}
+.summaryLink{background:#113f3c;color:white;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.summaryLink:hover{background:#16564d}
+.summaryLink .row{font-size:16px}
+.summaryLink .ico{color:#b0f1cd}
+.miniStats{display:flex;gap:8px;justify-content:space-between;color:#d1e8de;font-size:12px}
+.miniStats b{display:block;font-size:24px;line-height:1.3;color:#fff;font-weight:630;font-variant-numeric:tabular-nums}
+.personal+.mapbar,#nextStudy+.mapbar{margin-top:20px}
+.topic .topicState:not(:empty){display:block;font-size:12px;font-weight:550;margin-top:4px;color:#346560}
+.chapterStats b{color:#995120;font-weight:650}
+.lessonActions{margin-top:22px}
+#lessonTrack{display:flex;flex-wrap:wrap;gap:5px 14px;margin:12px 0}
+.ms{font-size:13px;line-height:1.4;display:inline-flex;align-items:center;gap:6px;font-weight:565;padding:5px 0;color:#536d6c;text-align:left}
+.ms:hover,.trackerTitle:hover,.studyGap:hover{color:#005c50;text-decoration:underline;text-underline-offset:3px}
+.ms.again,.studyGap{color:#9b4a21}
+.ms.ok{color:#00735f}
+.studyTools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:26px}
+#studyFilters{gap:7px}
+#studyFilters button{min-height:37px;padding:6px 15px;font-size:14px}
+#studyFilters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#studyChapter{border:1px solid #cdded8;background:white;border-radius:10px;font-size:14px;padding:9px 15px;max-width:100%}
+.resultCount{font-size:13px;color:var(--mut);margin:19px 3px 10px;flex-wrap:wrap}
+.resultCount strong{color:var(--ink);font-size:14px}
+.noStudy{text-align:center;padding:44px 20px}
+.noStudy p{margin:9px 0 18px}
+.tracker{overflow:hidden}
+.trackerHead,.trackerLine{display:grid;grid-template-columns:minmax(0,1.95fr) 1fr 1fr 1fr;gap:12px;align-items:center;padding:15px 22px}
+.trackerHead{font-size:13px;letter-spacing:.015em;background:#e8f3ee;color:#355f5b;font-weight:650}
+.trackerLine{border-top:1px solid #e6eeeb;min-height:62px}
+.trackerLine:hover{background:#f7fbf8}
+.trackerLine .ms{font-size:14px}
+.trackerTitle{display:flex;align-items:baseline;font-size:16px;font-weight:635;letter-spacing:-.015em;gap:9px}
+.trackerTitle em{min-width:29px;font-size:13px;font-style:normal;color:var(--sea);font-weight:720}
+.studyGap{display:block;margin:4px 0 0 38px;font-size:13px;line-height:1.4}
+.repair{margin-top:20px;background:#fffaee;border:1px solid #efdfba;border-radius:16px;padding:20px}
+.repair .label{color:#935320;font-size:11px}
+.repair p{font-size:16px;line-height:1.55;margin:10px 0 14px;color:var(--ink)}
+.repair .probes{display:grid;gap:9px}
+.probe{border:1px solid #e2d6bf;background:white;padding:12px 14px;line-height:1.45;text-align:left;border-radius:11px;font-weight:580;font-size:15px}
+.probe:hover{border-color:#8d5c23;background:#fffefa}
+.repairActions{margin-top:17px;gap:12px 18px}
+.repairActions .link{font-size:14px}
+.repair.resolved{background:#eef8f3;border-color:#d1e7dc}
+.repair.resolved .label{color:#146657}
+.repair.resolved details{font-size:14px}
+.repair.resolved details p{font-size:15px}
+.evidenceStrip{background:white;padding:13px 15px;border-radius:10px;font-size:16px;font-weight:650;color:#036552}
+.studySave{margin-top:12px;color:var(--sea);font-size:13px}
+.studySave[data-state=failed]{color:#a64232}
+.practiceSurface{padding-top:29px;max-width:1130px}
+.practiceTrail{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.practiceTrail .breadcrumb{margin:0;flex-wrap:wrap}
+.practiceTrail .link{font-size:14px}
+.activityHead{margin:34px 0 24px;flex-wrap:wrap;gap:18px 10px}
+.activityHead h1,.section .activityHead h1{font-size:clamp(30px,3.6vw,51px);line-height:1.1;margin-top:8px;letter-spacing:-.048em}
+.modeSwitch{display:inline-flex;align-items:center;gap:3px;padding:5px;background:#e7efeb;border-radius:40px}
+.modeSwitch a{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:30px;color:#496660;font-size:14px;font-weight:610;white-space:nowrap}
+.modeSwitch a[aria-current="page"]{background:white;color:var(--sea);box-shadow:0 2px 5px #14352a0f}
+.examGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);align-items:start;gap:24px}
+.promptSide{position:sticky;top:18px}
+.prompt{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(138deg,#123a3a 15%,#12544b);color:white;border-radius:22px;padding:30px}
+.prompt:after{content:"";z-index:-1;position:absolute;inset:auto -80px -140px auto;width:270px;aspect-ratio:1;background:repeating-radial-gradient(ellipse,#8bedd329 0 1px,transparent 1.5px 15px);border-radius:50%;transform:rotate(28deg) scaleY(1.4);opacity:.53;mask-image:linear-gradient(165deg,transparent 5%,black 100%)}
+.prompt .row>span:last-child{color:#d3f2de;font-size:13px;border:1px solid #94c6b65e;padding:5px 12px;border-radius:22px;white-space:nowrap}
+.prompt .label{color:#b5ebd4;font-size:11.5px}
+.prompt h2{margin:25px 0;font-size:clamp(21px,1.88vw,27px);line-height:1.41;letter-spacing:-.023em;font-weight:550}
+.prompt .original{color:#c7e2da;letter-spacing:.015em;font-size:12px;margin-top:30px}
+.tissue{margin:10px 3px 20px;border-top:1px solid #ffffff26;padding:23px 3% 0}
+.tissue svg{display:block;width:100%;height:auto;max-width:390px;margin:auto}
+.prior{margin:16px 4px;font-size:14px}
+.answerBook{padding:30px}
+.bookTitle{font-weight:660;font-size:22px;letter-spacing:-.03em}
+#response{padding:14px 17px;width:100%;display:block;margin:16px 0 13px;resize:vertical;min-height:135px;border:1px solid #cfdfda;border-radius:12px;line-height:1.8;font-size:17px;background:#fbfdfc}
+#response:read-only{min-height:88px;background:#f4f8f6;field-sizing:content}
+#response::placeholder{color:#718583}
+.privacy{display:flex;align-items:flex-start;gap:8px;color:var(--mut);font-size:13px;line-height:1.55}
+.privacy .ico{margin-top:3px}
+#compare{margin-top:22px;width:100%}
+.answerBook .btn:disabled{background:#e4eeeb;color:#55716b;transform:none}
+.rubricBody{border-top:1px solid var(--line);margin-top:24px;padding-top:22px}
+.rubricBody h2{font-size:23px;line-height:1.2;letter-spacing:-.03em}
+.rubricBody .sub{margin:9px 0 15px;font-size:13px}
+.rubricBody fieldset{border:0;padding:0 0 18px;margin:18px 0 0;border-bottom:1px solid #e4ece8;min-width:0}
+.rubricBody legend{padding:0;font-size:16px;font-weight:650;line-height:1.5}
+.rubricBody legend span{display:inline-grid;place-items:center;background:var(--mint);color:#076855;font-size:12px;width:23px;height:23px;border-radius:50%;margin-right:9px}
+.rubricBody fieldset p{margin:8px 0 12px;font-size:15px}
+.pointOptions{display:flex;gap:8px;flex-wrap:wrap}
+.pointOptions label{display:inline-flex;align-items:center;border:1px solid #d6e2de;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:610;gap:6px;cursor:pointer}
+.pointOptions input{margin:0}
+.pointOptions label:has(:checked){background:#e0f6eb;color:#00644c;border-color:#64bc96}
+.pointOptions label:last-child:has(:checked){background:#ffefdf;color:#884729;border-color:#e4b276}
+.pointOptions label:last-child input{accent-color:#9f5625}
+.sample{padding:17px 0;font-size:15px}
+.reviewActions{flex-wrap:wrap}
+.reviewFinish{background:#e7f7ee;padding:20px;border-radius:14px}
+.reviewFinish p{font-size:15px;margin:7px 0 14px}
+.transfer{max-width:780px;margin:30px auto}
+.transfer .privacy{margin-top:18px}
+.transfer .explain{margin-bottom:12px}
+@media(min-width:681px) and (max-width:960px){
+ .top:has(#accountButton) .nav{gap:15px}
+ .top:has(#accountButton) .nav a{font-size:13px}
+ .top:has(#accountButton) .brand{font-size:23px;gap:4px}
+ .top:has(#accountButton) .brand svg{width:28px}
+ .top:has(#accountButton) #accountButton{max-width:16vw}
+}
+@media(max-width:1000px){
+ .personal{grid-template-columns:1.5fr 1fr}
+ .upNext,.summaryLink{padding:18px}
+ .trackerHead,.trackerLine{grid-template-columns:minmax(0,1.65fr) 1fr 1fr 1fr;padding:14px 16px}
+ .upNext{flex-wrap:wrap;gap:13px}
+ .prompt,.answerBook{padding:22px}
+ .examGrid{gap:16px}
+ .blist a .chapterStats:has(b){display:inline;font-size:11px}
+ .blist a .chapterStats:has(b)+.ico{margin-left:0}
+}
+@media(max-width:800px){
+ .examGrid,.personal{grid-template-columns:1fr}
+ .promptSide{position:static}
+ .activityHead{margin:24px 0 18px}
+ .trackerHead{display:none}
+ .trackerLine{display:flex;gap:8px 15px;flex-wrap:wrap}
+ .trackerLine>div{width:100%}
+ .trackerLine .ms{font-size:13px}
+ .summaryLink{display:flex;flex-direction:row;align-items:center;justify-content:space-between}
+ .miniStats{gap:30px;text-align:center}
+ .summaryLink .row{justify-content:start}
+ .upNext h3{font-size:20px}
+ .practiceTrail .breadcrumb{max-width:100%;line-height:1.5}
+}
+@media(max-width:680px){
+ .personal{gap:10px;margin-top:16px}
+ .upNext,.summaryLink,.prompt,.answerBook,.repair,.reviewFinish{padding:17px;border-radius:16px}
+ .summaryLink{display:block}
+ .summaryLink .row{justify-content:space-between}
+ .miniStats{gap:8px;text-align:left;margin-top:6px}
+ .miniStats b{font-size:21px}
+ .miniStats div{font-size:11.5px}
+ .nav:has(a[href="#exam"]){gap:6px}
+ .nav:has(a[href="#exam"]) a{font-size:clamp(10px,3.25vw,13px)}
+ .summaryLink .row{font-size:14px}
+ #studyFilters button{font-size:13px;padding-inline:12px}
+ .modeSwitch{width:100%}
+ .modeSwitch a{padding:9px 6px;gap:5px;font-size:13px;flex:1}
+ .activityHead>div:first-child{width:100%}
+ .prompt h2{font-size:19px;margin:17px 0}
+ .tissue{padding-top:15px}
+ .prompt .original{margin-top:15px}
+ .prompt .label{font-size:10px}
+ .pointOptions label{font-size:13px;padding:8px 10px}
+ .trackerLine{gap:6px 12px}
+ .rubricBody .row{flex-wrap:wrap}
+ .ms{font-size:12px}
+ .modeSwitch a .ico{display:none}
+ .repair .label{line-height:1.4}
+ .studyTools{margin-top:19px}
+ .practiceTrail .link{font-size:13px}
+ .trackerTitle{font-size:15px}
+ .studyGap{margin-left:0}
+ .section.practiceSurface{padding-top:20px}
+}
+.choiceMark{font-size:12px;font-weight:660;margin-left:auto;flex:none}
+.trackerTitle em{font-family:DM,sans-serif}
+@media(max-width:680px){.choiceMark{font-size:11px}.transferOptions button,.checker .answer{gap:8px;padding:11px}}
+
+/* Shortcuts into the same 2b experiment, alongside the original prediction. */
+.labShortcuts{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #dbe9e4;padding:15px 0 0;margin-top:16px}
+.labShortcuts .link,.promptSide .graphLink{font-size:14px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;min-width:0}
+.promptSide .graphLink{margin:14px 0}
+.photoLink{display:flex;align-items:center;gap:13px;border:1px solid #bfdfd2;border-radius:17px;background:#edf9f3;padding:15px 19px;margin:17px 0 21px;color:#006954;line-height:1.32;font-size:16px;font-weight:700}
+.photoLink small{display:block;font-weight:490;margin-top:4px;color:#3e6660;font-size:14px}
+.photoLink >svg{flex:none}
+.photoLink svg:last-child{margin-left:auto}
+.photoLink:hover{background:#d9f3e9}
+.photoLink.inlinePhoto{display:inline-flex;gap:10px;padding:10px 15px;font-weight:640;font-size:14px;margin:14px 0 0;border-radius:24px}
+.labShortcuts .photoLink.inlinePhoto{margin:0}
+@media(max-width:470px){.photoLink{padding:12px;font-size:15px}.photoLink small{font-size:13px}}

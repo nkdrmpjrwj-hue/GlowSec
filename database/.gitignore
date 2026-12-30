@@ -1,0 +1,6 @@
+# Per-installation storage and backups never belong in version control.
+/local/
+*.sqlite*
+*.db
+*.db-*
+*.bak

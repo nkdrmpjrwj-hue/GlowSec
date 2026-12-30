@@ -1,0 +1,31 @@
+[Unit]
+Description=GlowSec learning application
+After=network.target
+
+[Service]
+Type=simple
+User=glowsec
+Group=glowsec
+WorkingDirectory=/opt/glowsec/current
+EnvironmentFile=/etc/glowsec/env
+ExecStartPre=/usr/bin/test -n "${PUBLIC_ORIGIN}"
+ExecStart=/usr/local/bin/node /opt/glowsec/current/backend/server.cjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+StateDirectory=glowsec
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
